@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive quiz about Rev. Stephen Motlhagodi, Modipane Assembly of God, Assemblies of God Botswana and the Bible.">
+  <title>How Well Do You Know Our Pastor & Church?</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛪</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-shapes" aria-hidden="true">
+    <span class="shape shape-one"></span>
+    <span class="shape shape-two"></span>
+    <span class="shape shape-three"></span>
+  </div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <a href="#" class="brand" aria-label="Quiz home">
+        <span class="brand-badge">
+    <img
+        src="assets/church.png"
+        alt="Modipane Assembly of God"
+        class="brand-logo">
+</span>
+        <span>
+          <strong>Pastor & Church Quiz</strong>
+          <small>Modipane Assembly of God</small>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <button id="soundToggle" class="icon-button" type="button" aria-label="Toggle sound" title="Toggle sound">
+          <span aria-hidden="true">🔊</span>
+        </button>
+        <button id="restartTopBtn" class="ghost-button hidden" type="button">Restart</button>
+      </div>
+    </header>
+
+    <section id="welcomeScreen" class="screen active" aria-hidden="false">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="eyebrow">THE MODIPANE AOG CHALLENGE</span>
+          <h1>How well do you know <span>our Pastor and Church?</span></h1>
+          <p>
+            Test your knowledge of Rev. Stephen Motlhagodi, Modipane Assembly of God,
+            Assemblies of God Botswana and the Bible.
+          </p>
+
+          <div class="game-features" aria-label="Game features">
+            <article>
+              <span aria-hidden="true">🎲</span>
+              <div>
+                <strong>20 random questions</strong>
+                <small>A different selection each time you play</small>
+              </div>
+            </article>
+
+            <article>
+              <span aria-hidden="true">⚖️</span>
+              <div>
+                <strong>Balanced question mix</strong>
+                <small>Pastor 10 • Modipane AoG 2 • AoG Botswana 2 • Bible 6</small>
+              </div>
+            </article>
+
+            <article>
+              <span aria-hidden="true">🔀</span>
+              <div>
+                <strong>Shuffled answer choices</strong>
+                <small>Options are rearranged every time</small>
+              </div>
+            </article>
+
+            <article>
+              <span aria-hidden="true">📊</span>
+              <div>
+                <strong>Instant score and rating</strong>
+                <small>See how well you know the Pastor, Church and Bible</small>
+              </div>
+            </article>
+          </div>
+
+          <label class="player-name-field" for="playerName">
+            <span>Your name or nickname</span>
+            <input id="playerName" type="text" maxlength="30" placeholder="Enter your name" autocomplete="name">
+          </label>
+
+          <button id="startBtn" class="primary-button" type="button">
+            Start the Challenge <span aria-hidden="true">→</span>
+          </button>
+
+          <div class="privacy-box">
+            <button class="privacy-toggle" id="privacyToggle" type="button" aria-expanded="false" aria-controls="privacyContent">
+              <span class="privacy-title">🔒 Privacy Notice</span>
+              <span id="privacyArrow" class="privacy-arrow" aria-hidden="true">▼</span>
+            </button>
+
+            <div class="privacy-content" id="privacyContent" aria-hidden="true">
+              <div class="privacy-content-inner">
+                <p>
+                  This game contains personal information that has been intentionally and voluntarily
+                  provided solely for the purpose of creating this quiz. The content does not include
+                  sensitive personal information, confidential information, financial information,
+                  or any other data intended to compromise privacy or security.
+                </p>
+                <p>
+                  This project has been developed for educational, entertainment and practice purposes
+                  only as part of learning and demonstrating HTML, CSS and JavaScript. The information
+                  included is used exclusively within the context of this quiz and is not intended for
+                  commercial, malicious or data collection purposes.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="profile-orbit">
+            <span class="orbit-item orbit-one" aria-hidden="true">📖</span>
+            <span class="orbit-item orbit-two" aria-hidden="true">🙏</span>
+            <span class="orbit-item orbit-three" aria-hidden="true">⛪</span>
+            <span class="orbit-item orbit-four" aria-hidden="true">🇧🇼</span>
+
+            <div class="photo-card">
+              <div class="photo-ring">
+                <img src="assets/pastor.png" alt="Rev. Stephen Motlhagodi" class="profile-photo">
+              </div>
+              <div class="photo-caption">
+                <strong>Rev. Stephen Motlhagodi</strong>
+                <span>How well do you know your Pastor?</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen" aria-hidden="true">
+      <div class="quiz-layout">
+        <aside class="quiz-sidebar">
+          <div class="mini-profile">
+            <div class="mini-avatar">
+              <img src="assets/pastor.png" alt="" aria-hidden="true">
+            </div>
+            <div>
+              <strong>Pastor & Church Quiz</strong>
+              <small id="playerGreeting">Good luck!</small>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-row">
+              <span>Question</span>
+              <strong id="currentQuestionNumber">1 of 20</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="5">
+              <div id="progressBar" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-row">
+              <span>Correct</span>
+              <strong id="correctCount">0</strong>
+            </div>
+            <div class="stat-row">
+              <span>Remaining</span>
+              <strong id="remainingCount">20</strong>
+            </div>
+          </div>
+
+          <div class="question-mix-card">
+            <h3>Question Mix</h3>
+            <div class="mix-row"><span>👨‍👩‍👧‍👦 Pastor</span><strong>10</strong></div>
+            <div class="mix-row"><span>⛪ Modipane AoG</span><strong>2</strong></div>
+            <div class="mix-row"><span>🇧🇼 AoG Botswana</span><strong>2</strong></div>
+            <div class="mix-row"><span>📖 Bible</span><strong>6</strong></div>
+          </div>
+
+          <div class="tip-card">
+            <span aria-hidden="true">💡</span>
+            <p>Read each question carefully and select one answer. The choices are shuffled every time.</p>
+          </div>
+        </aside>
+
+        <div class="question-card">
+          <div class="question-meta">
+            <div class="question-meta-left">
+              <span id="questionCategory" class="category-pill">Pastor</span>
+              <span id="questionTypeBadge" class="question-type-badge multiple-choice">🔘 Multiple Choice</span>
+            </div>
+            <span id="questionPoints">1 point</span>
+          </div>
+
+          <div class="question-content">
+            <span id="questionIcon" class="question-icon" aria-hidden="true">👨‍👩‍👧‍👦</span>
+            <h2 id="questionText">Question appears here</h2>
+            <p id="questionInstruction" class="instruction">Select the correct answer.</p>
+          </div>
+
+          <form id="answerForm" novalidate>
+            <div id="multipleChoiceContainer" class="multiple-choice-container" role="group" aria-label="Answer choices"></div>
+
+            <div id="textAnswerContainer" class="hidden">
+              <label class="answer-label" for="answerInput">Your answer</label>
+              <div class="answer-wrap">
+                <input id="answerInput" type="text" placeholder="Type your answer here..." autocomplete="off" spellcheck="false">
+                <span id="answerStatusIcon" class="answer-status-icon" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <p id="feedbackText" class="feedback-text" role="status" aria-live="polite"></p>
+
+            <div class="question-actions">
+              <button id="submitAnswerBtn" class="primary-button" type="submit">Check Answer</button>
+              <button id="nextQuestionBtn" class="secondary-button hidden" type="button">
+                Next Question <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen" aria-hidden="true">
+      <div class="result-card">
+        <div id="confetti" class="confetti" aria-hidden="true"></div>
+        <span class="eyebrow">CHALLENGE COMPLETE</span>
+        <h1 id="resultHeading">Your score is ready!</h1>
+        <p id="resultSummary">Here is how well you know the Pastor, Church and Bible.</p>
+
+        <div class="score-ring" role="img" aria-label="Final score">
+          <div class="score-ring-inner">
+            <strong id="scorePercentage">0%</strong>
+            <span>Knowledge Score</span>
+          </div>
+        </div>
+
+        <div class="knowledge-meter">
+          <div class="meter-labels">
+            <span>Keep learning</span>
+            <span>Excellent</span>
+          </div>
+          <div class="meter-track">
+            <div id="meterFill" class="meter-fill"></div>
+            <div id="meterMarker" class="meter-marker" title="Your score"></div>
+          </div>
+          <div class="meter-scale">
+            <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+          </div>
+        </div>
+
+        <div id="pastorMessage" class="pastor-message">
+          <div class="result-photo" aria-hidden="true">
+            <img src="assets/pastor.png" alt="">
+          </div>
+          <div class="message-bubble">
+            <strong id="knowledgeMessage">You scored 0%</strong>
+            <span id="ratingMessage">Keep learning more about your Pastor, Church and Bible!</span>
+          </div>
+        </div>
+
+        <div class="result-stat-grid">
+          <article><span aria-hidden="true">✅</span><strong id="finalCorrect">0</strong><small>Correct answers</small></article>
+          <article><span aria-hidden="true">❌</span><strong id="finalWrong">0</strong><small>Incorrect answers</small></article>
+          <article><span aria-hidden="true">🎯</span><strong id="finalTotal">20</strong><small>Questions answered</small></article>
+        </div>
+
+        <div id="sectionBreakdown" class="section-breakdown" aria-label="Score breakdown by section">
+          <h3>Section Breakdown</h3>
+          <div class="breakdown-grid">
+            <article><span>Pastor</span><strong id="pastorSectionScore">0/10</strong></article>
+            <article><span>Modipane AoG</span><strong id="modipaneSectionScore">0/2</strong></article>
+            <article><span>AoG Botswana</span><strong id="botswanaSectionScore">0/2</strong></article>
+            <article><span>Bible</span><strong id="bibleSectionScore">0/6</strong></article>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="playAgainBtn" class="primary-button" type="button">Play Again</button>
+          <button id="shareBtn" class="secondary-button" type="button">Share Result</button>
+        </div>
+
+        <p id="shareFeedback" class="share-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Modipane Assembly of God • <span id="year"></span>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const yearElement = document.getElementById("year");
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
+  </script>
+</body>
+</html>
